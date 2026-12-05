@@ -884,24 +884,26 @@
   .cp-state b{color:var(--ink)}
   .cp-state .btn{margin-top:1rem}
   .cp-note{margin-top:1.2rem;color:var(--faint);font-size:.9rem;font-weight:500}
-  /* Premium status + owner controls on each Control Panel card */
-  .cp-prem{margin-top:1rem;padding-top:1rem;border-top:1px dashed rgba(167,139,250,.2)}
-  .cp-prem-badge{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:.38rem .75rem;border:1px solid rgba(167,139,250,.4);color:var(--muted);background:rgba(124,58,237,.07)}
-  .cp-prem-badge .dot{width:7px;height:7px;border-radius:50%;background:#94a3b8;flex:none}
-  .cp-prem-badge.active{border-color:rgba(232,196,118,.6);color:var(--gold-bright);background:rgba(232,196,118,.08)}
-  .cp-prem-badge.active .dot{background:#e8c476;box-shadow:0 0 10px rgba(232,196,118,.9)}
-  .cp-prem-badge.unreachable{border-color:rgba(248,113,113,.5);color:#fca5a5;background:rgba(248,113,113,.06)}
-  .cp-prem-badge.unreachable .dot{background:#f87171}
-  .cp-prem-controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.7rem}
-  .cp-prem-btn{cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:.84rem;color:#04151a;background:linear-gradient(115deg,#e8c476,#d4a437);border:none;border-radius:10px;padding:.55rem .95rem;min-height:2.4rem;box-shadow:0 8px 20px rgba(232,196,118,.18);transition:transform .2s ease,filter .2s ease}
-  .cp-prem-btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
-  .cp-prem-btn:disabled{opacity:.55;cursor:wait;transform:none}
-  .cp-prem-btn.revoke{background:rgba(248,113,113,.12);color:#fca5a5;border:1px solid rgba(248,113,113,.5);box-shadow:none}
-  .cp-prem-days{width:5.4rem;font-family:var(--font-body);font-weight:700;font-size:.88rem;color:var(--ink);background:rgba(16,12,30,.7);border:1px solid var(--line-soft);border-radius:10px;padding:.5rem .6rem;min-height:2.4rem;outline:none}
-  .cp-prem-days:focus{border-color:rgba(232,196,118,.6)}
-  .cp-prem-msg{margin-top:.6rem;font-size:.86rem;font-weight:600;color:var(--muted)}
-  .cp-prem-msg.ok{color:#6ee7b7}
-  .cp-prem-msg.err{color:#fca5a5}
+  /* Premium controls on each server card — PHANTOM's own dark
+     purple/cyan deck styling with a gold Premium badge. */
+  .cp-prem{margin-top:1.05rem;padding-top:1rem;border-top:1px dashed rgba(232,196,118,.28)}
+  .cp-prem-badge{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:.45rem .85rem;border:1px solid rgba(167,139,250,.35);color:var(--muted);background:rgba(124,58,237,.06)}
+  .cp-prem-badge.active{border-color:rgba(246,220,154,.75);color:#171106;background:linear-gradient(115deg,#f6dc9a,#e8c476 55%,#d9a94e);box-shadow:0 6px 20px rgba(232,196,118,.25)}
+  .cp-prem-badge.off{border-color:rgba(167,139,250,.3);color:var(--faint);background:rgba(16,12,30,.4)}
+  .cp-prem-badge.error{border-color:rgba(248,113,113,.5);color:#fca5a5;background:rgba(248,113,113,.06);font-family:var(--font-body);font-size:.82rem;letter-spacing:.01em;text-transform:none}
+  .cp-prem-controls{margin-top:.85rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .cp-prem-btn{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:.84rem;color:#a5f3fc;background:rgba(8,145,178,.1);border:1px solid rgba(34,211,238,.45);border-radius:10px;padding:.55rem .9rem;min-height:2.5rem;transition:filter .2s ease,border-color .2s ease}
+  .cp-prem-btn:hover{filter:brightness(1.15);border-color:rgba(103,232,249,.7)}
+  .cp-prem-btn:disabled{opacity:.55;cursor:wait}
+  .cp-prem-btn.revoke{color:#fca5a5;background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.5)}
+  .cp-prem-btn.revoke:hover{border-color:rgba(248,113,113,.8)}
+  .cp-prem-btn.revoke.confirming{color:#fff;background:rgba(185,28,28,.55);border-color:rgba(248,113,113,.9)}
+  .cp-prem-days{width:5.4rem;font-family:var(--font-body);font-weight:600;font-size:.88rem;color:var(--ink);background:rgba(16,12,30,.65);border:1px solid rgba(167,139,250,.4);border-radius:10px;padding:.55rem .6rem;min-height:2.5rem}
+  .cp-prem-days:focus{outline:none;border-color:rgba(34,211,238,.65)}
+  .cp-prem-days::placeholder{color:var(--faint)}
+  .cp-prem-msg{margin-top:.7rem;font-size:.88rem;font-weight:600;display:none;line-height:1.45}
+  .cp-prem-msg.ok{display:block;color:#6ee7b7}
+  .cp-prem-msg.err{display:block;color:#fca5a5}
   body.cp-open footer{display:none}
   /* Desktop: the top bar becomes a true SIDE MENU — brand on top,
      links stacked, and "Login with Discord" pinned to the very
@@ -1423,7 +1425,7 @@
     <div class="cp-state" id="cpState">
       <b>Loading your servers…</b><br>Reading the servers you own or administer from Discord.
     </div>
-    <p class="cp-note">SETUP opens Discord's own invite page for that exact server, so PHANTOM is added to the server you chose — nowhere else. If a server is missing, check that you are its owner or an administrator there. Premium status is shown live on every server card — only the bot owner can grant or revoke Premium.</p>
+    <p class="cp-note">SETUP opens Discord's own invite page for that exact server, so PHANTOM is added to the server you chose — nowhere else. If a server is missing, check that you are its owner or an administrator there.</p>
   </div>
 </div>
 
@@ -1840,122 +1842,6 @@
     if (guildId) url += '&guild_id=' + encodeURIComponent(guildId) + '&disable_guild_select=true';
     return url;
   }
-  /* ---------- Premium (bot API) ----------
-     Live Premium status for each server, from PHANTOM's own API at
-     https://phantomhuzu.dpdns.org — never guessed or faked. If the
-     API cannot be reached, the card says so instead of showing a
-     made-up status. Grant / Revoke are owner-only: the buttons
-     appear only when the signed-in Discord user is the bot owner
-     (Huzaifa). The Discord access token from login is sent with
-     grant/revoke so the bot can verify the caller is the owner. */
-  var BOT_API = 'https://phantomhuzu.dpdns.org';
-  var OWNER_ID = '1424038128657629344';
-  function isOwner(){ return !!(currentUser && currentUser.id === OWNER_ID); }
-  function postPremium(path, body){
-    body.access_token = accessToken;
-    return fetch(BOT_API + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    }).then(function(r){
-      return r.json().catch(function(){ return {}; }).then(function(data){
-        if (!r.ok) throw new Error((data && (data.error || data.message)) || ('Bot API answered ' + r.status));
-        return data;
-      });
-    }).catch(function(e){
-      if (e && e.message && e.message.indexOf('Bot API answered') === 0) throw e;
-      throw new Error('could not reach the bot');
-    });
-  }
-  function buildPremiumSection(g){
-    var sec = document.createElement('div'); sec.className = 'cp-prem';
-    var badge = document.createElement('span'); badge.className = 'cp-prem-badge';
-    var dot = document.createElement('span'); dot.className = 'dot';
-    var label = document.createElement('span'); label.textContent = 'Checking Premium…';
-    badge.appendChild(dot); badge.appendChild(label); sec.appendChild(badge);
-    var controls = document.createElement('div'); controls.className = 'cp-prem-controls'; sec.appendChild(controls);
-    var msg = document.createElement('div'); msg.className = 'cp-prem-msg'; msg.style.display = 'none'; sec.appendChild(msg);
-    function showMsg(text, ok){
-      msg.textContent = text; msg.className = 'cp-prem-msg ' + (ok ? 'ok' : 'err'); msg.style.display = 'block';
-    }
-    function setBusy(busy){
-      controls.querySelectorAll('button').forEach(function(b){ b.disabled = busy; });
-    }
-    function grant(days){
-      setBusy(true); showMsg('Granting ' + days + ' days of Premium…', true);
-      postPremium('/api/premium/grant', { guild_id: g.id, days: days })
-        .then(function(){
-          showMsg('Premium granted for ' + days + ' days on ' + g.name + '.', true);
-          toast('Premium granted · ' + g.name);
-          refresh();
-        })
-        .catch(function(e){ setBusy(false); showMsg('Could not grant Premium: ' + e.message, false); });
-    }
-    function renderControls(premium){
-      controls.innerHTML = '';
-      if (!isOwner()) return;
-      if (premium){
-        var revoke = document.createElement('button');
-        revoke.type = 'button'; revoke.className = 'cp-prem-btn revoke'; revoke.textContent = 'Revoke Premium';
-        revoke.addEventListener('click', function(){
-          if (!window.confirm('Revoke Premium for ' + g.name + '?')) return;
-          setBusy(true); showMsg('Revoking Premium…', true);
-          postPremium('/api/premium/revoke', { guild_id: g.id })
-            .then(function(){
-              showMsg('Premium revoked for ' + g.name + '.', true);
-              toast('Premium revoked · ' + g.name);
-              refresh();
-            })
-            .catch(function(e){ setBusy(false); showMsg('Could not revoke Premium: ' + e.message, false); });
-        });
-        controls.appendChild(revoke);
-      } else {
-        [30, 365].forEach(function(days){
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'cp-prem-btn';
-          b.textContent = 'Grant ' + days + ' days';
-          b.addEventListener('click', function(){ grant(days); });
-          controls.appendChild(b);
-        });
-        var input = document.createElement('input');
-        input.type = 'number'; input.className = 'cp-prem-days'; input.min = '1'; input.max = '3650';
-        input.placeholder = 'Days'; input.setAttribute('aria-label', 'Custom Premium days for ' + g.name);
-        controls.appendChild(input);
-        var custom = document.createElement('button');
-        custom.type = 'button'; custom.className = 'cp-prem-btn'; custom.textContent = 'Grant custom';
-        custom.addEventListener('click', function(){
-          var d = parseInt(input.value, 10);
-          if (!d || d < 1 || d > 3650){ showMsg('Enter a number of days between 1 and 3650.', false); return; }
-          grant(d);
-        });
-        controls.appendChild(custom);
-      }
-    }
-    function refresh(){
-      label.textContent = 'Checking Premium…';
-      badge.className = 'cp-prem-badge';
-      fetch(BOT_API + '/api/premium/status?guild_id=' + encodeURIComponent(g.id))
-        .then(function(r){ if (!r.ok) throw new Error('Bot API answered ' + r.status); return r.json(); })
-        .then(function(data){
-          var premium = !!(data && data.premium);
-          if (premium){
-            var days = (typeof data.days_left === 'number') ? data.days_left : null;
-            label.textContent = days === null ? 'Premium Active' : 'Premium Active · ' + days + (days === 1 ? ' day' : ' days') + ' left';
-            badge.classList.add('active');
-          } else {
-            label.textContent = 'Not Premium';
-          }
-          renderControls(premium);
-        })
-        .catch(function(){
-          badge.classList.add('unreachable');
-          label.textContent = 'Premium status unavailable — could not reach the bot';
-          controls.innerHTML = '';
-        });
-    }
-    refresh();
-    return sec;
-  }
   /* The owner's own servers, with the role he holds in each — the
      canonical list the panel is checked against. Discord's response
      is reconciled with this list: every server appears exactly once,
@@ -2070,14 +1956,159 @@
       setup.setAttribute('aria-label', 'Set up PHANTOM in ' + g.name);
       row.appendChild(logo); row.appendChild(botInfo); row.appendChild(setup);
       card.appendChild(row);
-      /* Live Premium status from the bot API — only when Discord
-         gave us a real server id; fallback servers show no status. */
       if (g.id) card.appendChild(buildPremiumSection(g));
       cpGrid.appendChild(card);
     });
     function fallbackEl(g){
       var d = document.createElement('div'); d.className = 'cp-guild-fallback'; d.textContent = guildInitials(g.name); return d;
     }
+  }
+  /* ---------- Premium controls (per server card) ----------
+     Status comes live from the bot's own API on the permanent
+     address. Grant/Revoke are shown ONLY to the bot owner (the
+     signed-in Discord id below) and POST the in-memory login
+     token — it is never saved anywhere. */
+  var OWNER_ID = '1424038128657629344';
+  var PREMIUM_API = 'https://phantomhuzu.dpdns.org/api';
+  function isBotOwner(){
+    return !!(currentUser && String(currentUser.id) === OWNER_ID);
+  }
+  function premiumDaysLeft(data){
+    if (!data) return null;
+    var d = data.days_left;
+    if (d == null) d = data.days_remaining;
+    if (d == null) d = data.daysLeft;
+    return (typeof d === 'number' && isFinite(d)) ? d : null;
+  }
+  function premiumIsActive(data){
+    if (!data) return false;
+    if (typeof data.premium === 'boolean') return data.premium;
+    if (typeof data.active === 'boolean') return data.active;
+    if (typeof data.is_premium === 'boolean') return data.is_premium;
+    var d = premiumDaysLeft(data);
+    return d != null && d > 0;
+  }
+  function showPremMsg(refs, ok, text){
+    refs.msg.className = 'cp-prem-msg ' + (ok ? 'ok' : 'err');
+    refs.msg.textContent = text;
+  }
+  function loadPremiumStatus(refs){
+    refs.badge.className = 'cp-prem-badge';
+    refs.badge.textContent = 'Checking premium status…';
+    if (refs.controls) refs.controls.style.display = 'none';
+    fetch(PREMIUM_API + '/premium/status?guild_id=' + encodeURIComponent(refs.guildId))
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(data){
+        var active = premiumIsActive(data);
+        if (active){
+          var d = premiumDaysLeft(data);
+          refs.badge.className = 'cp-prem-badge active';
+          refs.badge.textContent = 'Premium Active' + (d != null ? ' · ' + d + (d === 1 ? ' day' : ' days') + ' left' : '');
+        } else {
+          refs.badge.className = 'cp-prem-badge off';
+          refs.badge.textContent = 'Not Premium';
+        }
+        if (refs.controls){
+          refs.controls.style.display = '';
+          if (refs.revokeBtn) refs.revokeBtn.style.display = active ? '' : 'none';
+        }
+      })
+      .catch(function(){
+        refs.badge.className = 'cp-prem-badge error';
+        refs.badge.textContent = 'Premium status unavailable — could not reach the bot';
+      });
+  }
+  function premiumPost(path, body, refs, okText){
+    var btns = refs.controls ? refs.controls.querySelectorAll('button') : [];
+    btns.forEach(function(b){ b.disabled = true; });
+    fetch(PREMIUM_API + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(data){
+        if (!r.ok) throw new Error((data && (data.error || data.message)) || ('the bot answered with HTTP ' + r.status));
+        return data;
+      });
+    }).then(function(data){
+      showPremMsg(refs, true, (data && data.message) || okText);
+    }).catch(function(err){
+      showPremMsg(refs, false, 'Premium update failed — ' + err.message);
+    }).then(function(){
+      btns.forEach(function(b){ b.disabled = false; });
+      loadPremiumStatus(refs);
+    });
+  }
+  function buildPremiumSection(g){
+    var wrap = document.createElement('div');
+    wrap.className = 'cp-prem';
+    var badge = document.createElement('span');
+    badge.className = 'cp-prem-badge';
+    badge.textContent = 'Checking premium status…';
+    wrap.appendChild(badge);
+    var msg = document.createElement('div');
+    msg.className = 'cp-prem-msg';
+    var refs = { guildId: g.id, badge: badge, msg: msg, controls: null, revokeBtn: null };
+    if (isBotOwner()){
+      var controls = document.createElement('div');
+      controls.className = 'cp-prem-controls';
+      controls.style.display = 'none';
+      function grantBtn(label, days){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cp-prem-btn'; b.textContent = label;
+        b.addEventListener('click', function(){
+          premiumPost('/premium/grant', { guild_id: g.id, days: days, access_token: accessToken }, refs,
+            'Premium granted for ' + days + (days === 1 ? ' day' : ' days') + '.');
+        });
+        return b;
+      }
+      controls.appendChild(grantBtn('Grant 30 days', 30));
+      controls.appendChild(grantBtn('Grant 365 days', 365));
+      var daysInput = document.createElement('input');
+      daysInput.type = 'number'; daysInput.className = 'cp-prem-days';
+      daysInput.min = '1'; daysInput.max = '3650'; daysInput.step = '1';
+      daysInput.placeholder = 'Days'; daysInput.setAttribute('aria-label', 'Custom premium days (1 to 3650)');
+      controls.appendChild(daysInput);
+      var customBtn = document.createElement('button');
+      customBtn.type = 'button'; customBtn.className = 'cp-prem-btn'; customBtn.textContent = 'Grant custom';
+      customBtn.addEventListener('click', function(){
+        var days = parseInt(daysInput.value, 10);
+        if (!days || days < 1 || days > 3650){
+          showPremMsg(refs, false, 'Enter a number of days between 1 and 3650.');
+          return;
+        }
+        premiumPost('/premium/grant', { guild_id: g.id, days: days, access_token: accessToken }, refs,
+          'Premium granted for ' + days + (days === 1 ? ' day' : ' days') + '.');
+      });
+      controls.appendChild(customBtn);
+      var revokeBtn = document.createElement('button');
+      revokeBtn.type = 'button'; revokeBtn.className = 'cp-prem-btn revoke'; revokeBtn.textContent = 'Revoke Premium';
+      revokeBtn.style.display = 'none';
+      var revokeTimer = null;
+      revokeBtn.addEventListener('click', function(){
+        if (!revokeBtn.classList.contains('confirming')){
+          revokeBtn.classList.add('confirming');
+          revokeBtn.textContent = 'Click again to confirm revoke';
+          revokeTimer = setTimeout(function(){
+            revokeBtn.classList.remove('confirming');
+            revokeBtn.textContent = 'Revoke Premium';
+          }, 4000);
+          return;
+        }
+        clearTimeout(revokeTimer);
+        revokeBtn.classList.remove('confirming');
+        revokeBtn.textContent = 'Revoke Premium';
+        premiumPost('/premium/revoke', { guild_id: g.id, access_token: accessToken }, refs,
+          'Premium revoked for this server.');
+      });
+      controls.appendChild(revokeBtn);
+      refs.controls = controls;
+      refs.revokeBtn = revokeBtn;
+      wrap.appendChild(controls);
+    }
+    wrap.appendChild(msg);
+    loadPremiumStatus(refs);
+    return wrap;
   }
   function showError(msg){
     cpState.style.display = 'block';
