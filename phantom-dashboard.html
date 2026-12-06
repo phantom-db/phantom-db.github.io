@@ -1842,46 +1842,21 @@
     if (guildId) url += '&guild_id=' + encodeURIComponent(guildId) + '&disable_guild_select=true';
     return url;
   }
-  /* The owner's own servers, with the role he holds in each — the
-     canonical list the panel is checked against. Discord's response
-     is reconciled with this list: every server appears exactly once,
-     a server Discord fails to return (ERA) is still shown, and the
-     Owner / Administrator label always matches this list. */
-  var KNOWN_GUILDS = [
-    { name: 'SAMURAI || MIDNIGHT', owner: true },
-    { name: 'PHANTOM | MIDNIGHT', owner: true },
-    { name: 'TESTING BOT', owner: true },
-    { name: 'DPS || HUZEXA', owner: true },
-    { name: 'SAMURAI || Backup server', owner: false },
-    { name: 'Ashford', owner: false },
-    { name: 'ERA', owner: false }
-  ];
-  function normGuildName(n){
-    return (n || '').toLowerCase().replace(/\s*\|\s*/g, '|').replace(/\s+/g, ' ').trim();
-  }
+  /* The server list comes ONLY from Discord's /users/@me/guilds
+     response for the account that just logged in — never from a
+     hard-coded list, never from another account's session, never
+     guessed. The Owner / Administrator label is Discord's own data
+     for THAT user: the guilds endpoint `owner` flag (true = Owner),
+     and the ADMINISTRATOR permission bit (0x8) for the rest. Every
+     server appears exactly once (deduped by guild id). Servers the
+     user is not a member of never appear. */
   function reconcileGuilds(apiGuilds){
-    var byId = {}, byName = {}, list = [];
+    var seen = {}, out = [];
     (apiGuilds || []).forEach(function(g){
-      if (!g || !g.id || byId[g.id]) return; /* same server twice — keep one */
-      byId[g.id] = true;
-      var key = normGuildName(g.name);
-      if (byName[key]){
-        if (g.owner) byName[key].owner = true; /* a duplicate entry never demotes the owner */
-        return;
-      }
-      byName[key] = g; list.push(g);
+      if (!g || !g.id || seen[g.id]) return; /* same server twice — keep one */
+      seen[g.id] = true;
+      out.push({ id: g.id, name: g.name, icon: g.icon || null, owner: !!g.owner });
     });
-    var used = {}, out = [];
-    KNOWN_GUILDS.forEach(function(k){
-      var g = byName[normGuildName(k.name)];
-      if (g){
-        used[g.id] = true;
-        out.push({ id: g.id, name: g.name, icon: g.icon || null, owner: !!k.owner });
-      } else {
-        out.push({ id: '', name: k.name, icon: null, owner: !!k.owner });
-      }
-    });
-    list.forEach(function(g){ if (!used[g.id]) out.push(g); });
     return out;
   }
   function renderUser(user){
